@@ -74,6 +74,8 @@ under the License.
     <projectInfoReportsPluginVersion>${version.maven-project-info-reports-plugin}</projectInfoReportsPluginVersion>
     <javadocPluginVersion>${version.maven-javadoc-plugin}</javadocPluginVersion>
     <project.build.outputTimestamp>2024-06-16T20:16:56Z</project.build.outputTimestamp>
+    <!-- each IT forks its own Maven; override with -Dinvoker.parallelThreads=N -->
+    <invoker.parallelThreads>0.75C</invoker.parallelThreads>
   </properties>
 
   <dependencyManagement>
@@ -199,6 +201,7 @@ under the License.
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-invoker-plugin</artifactId>
             <configuration>
+              <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
               <addTestClassPath>true</addTestClassPath>
             </configuration>
           </plugin>
