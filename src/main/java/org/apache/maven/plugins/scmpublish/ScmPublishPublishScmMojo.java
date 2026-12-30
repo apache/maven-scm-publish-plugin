@@ -232,6 +232,15 @@ public class ScmPublishPublishScmMojo extends AbstractScmPublishMojo {
             throw new MojoExecutionException("Can't read content directory: " + content);
         }
 
+        try {
+            if (content.getCanonicalFile().equals(checkoutDirectory.getCanonicalFile())) {
+                throw new MojoExecutionException(
+                        "Configured content and checkoutDirectory must be different: " + content);
+            }
+        } catch (IOException e) {
+            throw new MojoExecutionException("Could not compare content and checkoutDirectory", e);
+        }
+
         checkoutExisting();
 
         final File updateDirectory;
